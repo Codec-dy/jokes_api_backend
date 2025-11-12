@@ -16,15 +16,6 @@ from .logic import Joker
 
 main = Blueprint("main", __name__, url_prefix="/api/v1/jokes")
 
-@main.route("/languages")
-def languages():
-    # create_app stores toml into app.config["LANGUAGES"]
-    langs = current_app.config.get("LANGUAGES", {}) or {}
-    # if config.toml was loaded as a full config, languages may be nested
-    if isinstance(langs, dict) and "languages" in langs:
-        langs = langs["languages"]
-    return jsonify(langs)
-
 @main.route("/<string:language>/<string:category>/all")
 def get_all_jokes_by_language_and_category(language: str, category: str) -> Response:
     """Get all jokes in the specified language/category combination
